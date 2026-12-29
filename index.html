@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122533">
+<title>Wind Rider — Land Sailing</title>
+<link rel="icon" href="./assets/sail.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<canvas id="view" aria-label="Wind Rider 3D scene"></canvas>
+<div id="ui"></div><div id="toast" role="status"></div>
+<div id="boot"><img width="88" src="./assets/sail.svg" alt=""><h2>WIND RIDER</h2><div id="loading">Preparing the salt flats</div></div>
+<script type="module">
+import('./src/main.js').catch(error=>{
+ console.error(error)
+ document.getElementById('loading').textContent='Unable to start the 3D view. '+error.message
+})
+</script>
+</body>
+</html>

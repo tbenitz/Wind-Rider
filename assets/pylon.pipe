@@ -1,0 +1,9 @@
+# Wind Rider collapsible timing mast. Metres. Centre origin sits on the timing line.
+rubber = revolve([(0,0),(.84,0),(.88,.09),(.84,.22),(.75,.28),(0,.28)],segs=12) | mat("rubber")
+foot = revolve([(0,.28),(.72,.28),(.7,.43),(.44,.56),(.36,.88),(.28,.91),(0,.91)],segs=12) | mat("brushed_steel")
+bolts = cyl(.05,.06,segs=6,at=[(.55*cos(i*pi/3),.55*sin(i*pi/3),.51) for i in range(6)]) | mat("steel")
+mast = cone(.28,.17,7.54,z0=.9,segs=12) | mat("rubber")
+bands = cyl(.3,.19,z0=1.15,segs=12) | array(3,(0,0,.47)) | mat("ceramic")
+blades = extrude2d([(-.38,0),(.38,0),(.27,4.2),(-.27,4.2)],.41) | rot(90,0,0) | move(0,.205,3.18) | bevel(all,.05) | mat(color=(1,.21,.01))
+crown = revolve([(0,7.28),(.3,7.28),(.36,7.34),(.36,7.44),(.21,7.51),(.19,8.45),(.25,8.56),(.28,8.65),(.23,8.73),(0,8.73)],segs=12) | mat("steel")
+terminal = cyl(.247,.68,segs=12,z0=7.7) | mat("neon")
